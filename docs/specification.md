@@ -4,7 +4,7 @@
 >
 > **Version:** 1.0
 >
-> **Approved on:** 11/04/26 **by:** Product Owner MM · Architecture Lead ___ · Delivery Lead KL
+> **Approved on:** 11/04/26 **by:** Product Owner MM · Architecture Lead MR · Delivery Lead KL
 >
 > **Filled-in Example:** `docs/examples/specification-example.md`
 
@@ -74,7 +74,7 @@ The Spec is the source of truth for *what* you're building. Write it so a teamma
 - Actor: User
 - Trigger: There is a change in plans.
 - Steps: Open the trip -> Make the edits needed to the trip, such as changing the dates, or destinations -> Rearrange the activity from one day to another, remove the activity, or add a new activity.
-- Success outcome: The trip reflects the edits made to the plan after saving.
+- Success outcome: The trip reflects the edits made to the plan after saving. Unsuccessful save alerts the user without discarding changes.
 - Failure outcome: The edits get deleted before it was able to save.
 
 

@@ -4,7 +4,7 @@
 >
 > **Version:** 1.0
 >
-> **Approved on:** 11/12/2026 **by:** Architecture Lead ___ · Product Owner ___ · Delivery Lead MM
+> **Approved on:** 11/12/2026 **by:** Architecture Lead MR · Product Owner MM · Delivery Lead KL
 
 This document turns the Spec's nouns into data and its user actions into endpoints. If the built app and this document disagree, this document wins until it's deliberately changed. Unresolved questions are called out below and in the Spec's Open Questions.
 
@@ -14,7 +14,7 @@ This document turns the Spec's nouns into data and its user actions into endpoin
 
 **Database:** PostgreSQL via Supabase
 
-**Build option:** Simulated backend
+**Build option:** Simulated backend (Supabase in System Implementation)
 
 **We store:** Users, trips, destinations, itinerary days, and activities required to plan and reopen trips. The app remembers each trip's name, date range, destination details, and day-by-day itinerary so users can view and edit a saved trip after returning.
 

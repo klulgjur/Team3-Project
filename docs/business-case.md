@@ -1,4 +1,4 @@
-# [Product/Service Name] — Business Case
+# Trip Planner — Business Case
 
 > **When:** Week 1 · **Owner:** Product Owner - Mi Meh · **Done when:** every item in the SVC Self-Check at the end is true.
 >

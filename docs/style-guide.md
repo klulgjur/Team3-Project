@@ -1,10 +1,10 @@
-# [Product/Service Name] — Style Guide
+# Trip Planner — Style Guide
 
 > **When:** Week 2, alongside the Spec · **Owner:** Delivery Lead (whole team approves) · **Done when:** every item in the SVC Self-Check at the end is true.
 >
 > **Version:** 1.0
 >
-> **Approved on:** 11/4/26 **by:** Delivery Lead KL · Product Owner MiM · Architecture Lead ___
+> **Approved on:** 11/4/26 **by:** Delivery Lead KL · Product Owner MiM · Architecture Lead MR
 >
 > **Filled-in Example:** `docs/examples/style-guide-example.md`
 
@@ -28,11 +28,14 @@ The Style Guide tells every screen — and every AI agent — exactly how the pr
 
 | Name | Hex | Use | Contrast vs. background |
 |------|-----|-----|-------------------------|
-| Primary | #7B80B7 | Main brand color, primary buttons | 3.53 : 1 |
-| Text | #000000 | Body text | 18.08:1 |
-| Background | #fff8ea | Page background | - |
-| Error | #7a7a7a | Error messages | 4.06:1 |
-| Accents and Headings | #10111E | Dividers, links, heading text, button text, borders | On Background: 17.72:1 / On Primary: 5:1 |
+| Primary | #161727 | Primary brand color. Navigation bar, headers, footer, main backgrounds | 16:1 ✅ (w/white text: 17.7:1 ✅) (w/accent text: 10.1:1 ✅) |
+| Secondary | #474C80 | Secondary brand color. Buttons, links, active states, accents | 7.3:1 ✅ (w/white text: 8:1 ✅) |
+| Accent | #A8C8DC | Icons, highlights, secondary accents | Only for use on primary background: 10.1:1 ✅ |
+| Neutral Accent | #B5BCC1 | Borders, dividers, disabled states | 1.7:1 (only for accents and not text, ok ✅) |
+| Surface Elements/Inverse Text | #FFFFFF | Cards, modals, text on dark backgrounds | 1.1:1 (against background only for surface elements like cards and modals, ok ✅) (as text on primary background: 17.7:1 ✅) (as text on secondary background: 8:1 ✅) |
+| Text | #000000 | Body text, headings, labels | 19:1 ✅ |
+| Background | #F5F3F5 | Main page background, content section of page | - |
+| Error | #800808 | Error messages | 9.7:1 ✅ |
 
 ---
 
@@ -43,7 +46,7 @@ The Style Guide tells every screen — and every AI agent — exactly how the pr
 | Role | Font | Size | Weight |
 |------|------|------|--------|
 | Heading 1 | Arial/Sans serif | 48px | Bold |
-| Heading 2 | Arial/Sans serif | 32px | Regular |
+| Heading 2/Subheading | Arial/Sans serif | 32px | Regular |
 | Main Text | Arial/Sans serif | 24px | Regular |
 | Body Text/Notes | Arial/Sans serif | 16px | Regular |
 
@@ -58,12 +61,12 @@ The Style Guide tells every screen — and every AI agent — exactly how the pr
 
 | Component | Rules |
 |-----------|-------|
-| Button (primary) | Primary background, Accents and Headings text and border, bold text, 15px corner radius, 5px border width. On hover: Accents and Headings background, Background text. |
-| Button (secondary) | Background color background, Accents and Headings text and border, bold text, 15px corner radius, 5px border width. On hover: Accents and Headings background, Background text. |
-| Card | Background color background, Accents and Headings border and heading color. 15px corner radius, 5px border width. Use for individual day cards within itinerary. |
-| Trip Card | Primary background, 15px corner radius. Use for trip cards on "My Trips" page. |
-| Form field | Primary background, Text color text, Accents and Headings form border, and current/active form field border. 15px corner radius and 2px border width. |
-| Navigation | Primary background, Accents and Headings web app title. Secondary buttons for all buttons in navigation bar. App title on left side and navigation buttons on the right of navigation bar. |
+| Button (primary) | Secondary background with white text, 10px corner radius, 15px padding. On hover: primary background, white text. Disabled state: 50% opacity |
+| Button (secondary) | White background, primary border and text. 10px corner radius and 2px border width. On hover: main page background color for button background Disabled state: 50% opacity border and text |
+| Card | Surface Elements/Inverse Text background, neutral accent color border. 10px corner radius, 1px border width. (For trip card only: On hover: primary color border). For each day of trip on itinerary, trips on "My Trips" page, and forms. |
+| Form field | Surface Elements/Inverse Text background, black text, neutral accent color border. 10px corner radius and 1px border width. On click/focus: accent color border. Error: error color border and error message. Disabled state: main page background color for input field. |
+| Links | Secondary color, underlined. On hover: primary color. Disabled: 50% opacity. For use on lighter backgrounds only (not with primary brand color) |
+| Navigation | Primary background, white links. App title on upper left side. Navigation links across bottom. Active navigation link: accent color. Navigation links on hover: Neutral accent color. Indclude links for Home, My Trips, and Profile |
 
 ---
 

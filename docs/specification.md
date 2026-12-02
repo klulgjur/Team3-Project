@@ -45,7 +45,7 @@ The Spec is the source of truth for *what* you're building. Write it so a teamma
 
 **In scope:** *Planning a trip, which includes creating and naming the trip with start and end dates. Ability to add multiple destinations, with their start and end date, and the itinerary for the days with the ability to change or edit the activities.*
 
-**Out of scope:** *Collaboration feature, map view, offline access, recommended activities, budgeting, bookings.*
+**Out of scope:** *Collaboration feature, map view, offline access, recommended activities, budgeting, bookings, packing lists.*
 
 ---
 
@@ -101,11 +101,11 @@ The Spec is the source of truth for *what* you're building. Write it so a teamma
 | R4 |When users add an activity to a day, the system will add it to that day's itinerary |P1 |Add "Empire State Building Tour" to January 16 -> Appears under January 16 Itinerary |ASSUMPTION |
 | R5 |When user open that app, the system should show the saved trip, with upcoming trip listed first. After opening trip, the system should show the trip details. |P1 |User create trips for January and March -> January trip is listed first, trip detailed is saved and correct after reopening the app | E2 |
 | R6 |If trip fails to save, the system will pop up an error, keep the entered data on screen and let the user retry to save. |P1 |User trip failed to save -> Error screen pop up, data is still there, User is able to try to save it again |ASSUMPTION |
-| R7 |When a first time user is trying to create a trip to completion, the system should let them finish without trying to help  |P1 |Test prototype with 4+ users -> 70% plan a trip to completion without assistance |E3 |
-| R8 |The system should display the home screen and the trip details in under 10 seconds. |P1 |Open app and Trip details -> Home screen loaded in under 10 seconds |ASSUMPTION |
+| R7 |When a first time user is trying to create a trip to completion, the system should let them finish without trying to help |P1 | Test prototype with 4+ users -> 70% plan a trip to completion without assistance |E3 |
+| R8 |The system should display the home screen and the trip details in under 10 seconds. |P1 |Open app and Trip details -> Home screen and Home screen -> Trip details is loaded in under 10 seconds |ASSUMPTION |
 | R9 |When the user make edits to the trip details, rearrange activities, or add new activities, the system shall save those changes. |P2 | User edits the dates from "January 15-21" to "January 15-22" -> New date is saved and shown when reopening the trip details |E1|
 | R10 |When a user leaves the screen with unsaved edits, the system will prompt user to either save or discard changes. |P1 |Edit the trip activities, click back button -> System show "Save Changes?" with yes or no buttons. |Constitution #2|
-| R11 |When user deletes or change an item, the system shall let the user Undo action for at least 10 seconds. |P2 |Delete an activity -> Undo button shown for 10 seconds -> Activity restored |Constitution #2 |
+| R11 |When user deletes or changes a trip, activity, or destination, the system shall let the user Undo action for at least 10 seconds. |P2 |Delete an activity -> Undo button shown for 10 seconds -> Activity restored to previous state when user selects undo button |Constitution #2 |
 | R12 | When user enters an unknown email while logging in, alert the user that the email is not recognized and prompt to create a new account or try another email. | P1 | Attempt to login with an unregistered email -> Page alerts account with that email not found, prompts to retry or create a new account -> retry -> successful login OR ->Create Account -> account is saved and user is logged in| ASSUMPTION |
 | R13 | While a user is logged in, the system shall show their email address on the My Account page and shall not show it to logged-out users. | P1 | Log in as traveler@example.com and open My Account -> traveler@example.com is displayed; log out and My Account page is not present. | ASSUMPTION |
 

@@ -61,12 +61,12 @@ The Style Guide tells every screen — and every AI agent — exactly how the pr
 
 | Component | Rules |
 |-----------|-------|
-| Button (primary) | Secondary background with white text, 10px corner radius, 15px padding. On hover: primary background, white text. Disabled state: 50% opacity |
-| Button (secondary) | White background, primary border and text. 10px corner radius and 2px border width. On hover: main page background color for button background Disabled state: 50% opacity border and text |
+| Button (primary) | Secondary background with white text, 10px corner radius, 15px padding. On hover: primary background, white text. Disabled state: 50% opacity. Keyboard focus: 2px accent color outline. |
+| Button (secondary) | White background, primary border and text. 10px corner radius and 2px border width. On hover: main page background color for button background Disabled state: 50% opacity border and text. Keyboard focus: 2px accent color outline. |
 | Card | Surface Elements/Inverse Text background, neutral accent color border. 10px corner radius, 1px border width. (For trip card only: On hover: primary color border). For each day of trip on itinerary, trips on "My Trips" page, and forms. |
-| Form field | Surface Elements/Inverse Text background, black text, neutral accent color border. 10px corner radius and 1px border width. On click/focus: accent color border. Error: error color border and error message. Disabled state: main page background color for input field. |
-| Links | Secondary color, underlined. On hover: primary color. Disabled: 50% opacity. For use on lighter backgrounds only (not with primary brand color) |
-| Navigation | Primary background, white links. App title on upper left side. Navigation links across bottom. Active navigation link: accent color. Navigation links on hover: Neutral accent color. Indclude links for Home, My Trips, and Profile |
+| Form field | Surface Elements/Inverse Text background, black text, neutral accent color border. 10px corner radius and 1px border width. On click/keyboard focus: 2px accent color border. Error: error color border and error message. Disabled state: main page background color for input field. |
+| Links | Secondary color, underlined. On hover: primary color. Disabled: 50% opacity. For use on lighter backgrounds only (not with primary brand color). Keyboard focus: 2px accent color outline. |
+| Navigation/Header | Primary background, white links. App title on upper left side. Navigation links across bottom of header. Active navigation link: accent color. Navigation links on hover: Neutral accent color. Indclude links for My Trips, My Account, and Log Out for logged in users. Include only Log In link for logged out users. Keyboard focus for navigation links: 2px accent color outline.|
 
 ---
 

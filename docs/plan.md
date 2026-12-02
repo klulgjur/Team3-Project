@@ -25,7 +25,7 @@ A simple web app for users to organize and plan trips. Users log in to view thei
 | ADR | Decision | Req IDs | Alternatives considered | Why this one |
 |-----|----------|---------|-------------------------|--------------|
 | ADR-00 | Tech stack — Frontend: Vue, no build (starter skill: collection-template) · Backend: Simulated now; Supabase in System Implementation · Database: PostreSQL via Supabase · Hosting: GitHub Pages (repo root) | | | |
-| ADR-01 | Use a simulated login with email. | R5, R7 | Full login with email and password authentication | Application doesn't store sensitive information and omitting full login allows focus to remain on app functionality. |
+| ADR-01 | Use a simulated login with email. | R5, R12 | Full login with email and password authentication | Application doesn't store sensitive information and omitting full login allows focus to remain on app functionality. |
 | ADR-02 | Display user trips in order with soonest trips at the top and furthest trips at the bottom. Past trips appear in a separate section at the bottom, underneath all future trips. Include option to sort/filter trips | R5 | Organize in alphabetical order. | More intuitive for user to have the soonest trip appear first, rather than having to dig to find it among past and future trips. |
 | ADR-03 | Separate each day of itinerary in a "card" | R4 | Timeline layout | Easier to identify which events/activities/destinations belong to each day of the trip. | 
 | ADR-04 | User email can only be viewed when logged in from "My Account" page | R13 | Do nothing, display in navbar | Allows user to see which account is logged in, without exposing sensitive information in the navbar. |
@@ -40,7 +40,7 @@ A simple web app for users to organize and plan trips. Users log in to view thei
 
 | # | Screen or part | Route | Shows / does | Req IDs | Priority |
 |---|----------------|-------|--------------|---------|----------|
-| 1 | Data 'data.js' | - | Simulated Backend | R1-11 | P1 |
+| 1 | Data 'data.js' | - | Simulated Backend | R1-13 | P1 |
 | 2 | Main/Welcome screen | /welcome | For users who aren't logged in, shows a sign in/sign up page with an brief intro to the web app's purpose. | R5 | P1 |
 | 3 | Login/Signup screen | /welcome/login | Allows users to create an account and log in to their account using a simulated login. | R7, R12 | P1 |
 | 4 | "My Trips" Page | /mytrips | Shows logged in user's created trips, with upcoming trips appearing at the top. Allows users to create new trips and delete trips. This is the "main screen" for logged in users. | R5, R8| P1 |
@@ -61,7 +61,7 @@ A simple web app for users to organize and plan trips. Users log in to view thei
 
 | Risk or assumption | Likelihood | Impact | Mitigation |
 |--------------------|------------|--------|------------|
-| Users may accidentally delete a trip. | Medium | High | Alert users when deleting a trip, alowing users to confirm the action. Include an "Undo" option for major changes that is available for at least 10 seconds. |
+| Users may accidentally delete a trip or activity, or make unwanted changes. | Medium | High | Alert users when deleting something, alowing users to confirm the action. Include an "Undo" option that is available for at least 10 seconds to restore the previous state. |
 | Users may forget to save changes made to a trip. | High | High | Alert users of unsaved changes before leaving the page, and allow users to save before continuing. |
 | Users may have trouble finding a specific trip among their created trips. | Low to Medium | Medium | Allow users to search their created trips with a search box. |
 | Web app might not display properly on different screen sizes | High | Medium | Test app at various screen sizes to ensure layout is responsive. |

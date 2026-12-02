@@ -61,6 +61,7 @@ This document turns the Spec's nouns into data and its user actions into endpoin
 |-------|------|-----|-----------|--------|
 | id | uuid | PK | Yes | R4, R9, R10, R11 |
 | trip_id | uuid | FK → Trip (on delete: delete children too) | Yes | R4, R9, R10, R11 |
+|destination_id | uuid | FK → Destination (on delete: SET NULL) | No | R4, R9, R10, R11 |
 | date | date | | Yes | R4, R9, R10, R11 |
 | order_index | integer | | Yes | R4, R9, R11 |
 | notes | text | | No | R4 |
@@ -84,6 +85,7 @@ erDiagram
   TRIP ||--o{ DESTINATION : "includes"
   TRIP ||--o{ DAY : "contains"
   DAY ||--o{ ACTIVITY : "has"
+  DESTINATION ||--o{ DAY : "contains"
 
   USER {
     uuid id PK
@@ -109,6 +111,7 @@ erDiagram
   DAY {
     uuid id PK
     uuid trip_id FK
+    uuid destination_id FK
     date date
     integer order_index
     text notes
@@ -141,9 +144,9 @@ The app uses a simple authenticated API for trip planning. Logged-in users can c
 | Req ID | Method | Path | Request | Success response | Errors | Who can call it |
 |--------|--------|------|---------|------------------|--------|-----------------|
 | R12 | POST | /v1/users | `{ "email": "user@example.com" }` | `201 { "user": { "id", "email" } }` Account created and user automatically logged in | `400`, `409` duplicate email | Anyone |
-| R7 | POST | /v1/login | `{ "email": "user@example.com" }` | `200 { "user": { "id", "email" } }` | `400` missing email, `404` email not recognized | Anyone |
+| R12 | POST | /v1/login | `{ "email": "user@example.com" }` | `200 { "user": { "id", "email" } }` | `400` missing email, `404` email not recognized | Anyone |
 | R5 | GET | /v1/me | — | `200 { "id", "email" }` | `401` | Member |
-| R7 | POST | /v1/logout | — | `204` | — | Member |
+| R12 | POST | /v1/logout | — | `204` | — | Member |
 | R5 | GET | /v1/trips | — | `200 [{ "id", "name", "start_date", "end_date" }]` | `401` | Member |
 | R1 | POST | /v1/trips | `{ "name", "start_date", "end_date" }` | `201 { "id", "user_id", "name", "start_date", "end_date" }` | `400`, `401` | Member |
 | R5 | GET | /v1/trips/{id} | — | `200` full trip details with destinations, days, and activities | `401`, `404` | Member |
@@ -152,8 +155,8 @@ The app uses a simple authenticated API for trip planning. Logged-in users can c
 | R3 | POST | /v1/trips/{id}/destinations | `{ "name", "start_date", "end_date" }` | `201 { "id", "trip_id", "name", "start_date", "end_date" }` | `400`, `401`, `404` | Member |
 | R9 | PATCH | /v1/trips/{id}/destinations/{destination_id} | `{ "name?", "start_date?", "end_date?" }` | `200` updated destination | `400`, `401`, `404` | Member |
 | R9 | DELETE | /v1/trips/{id}/destinations/{destination_id} | — | `204` | `401`, `404` | Member |
-| R4 | POST | /v1/trips/{id}/days | `{ "date", "notes?", "order_index" }` | `201 { "id", "trip_id", "date", "notes", "order_index" }` | `400`, `401`, `404` | Member |
-| R9 | PATCH | /v1/trips/{id}/days/{day_id} | `{ "date?", "notes?", "order_index?" }` | `200` updated day | `400`, `401`, `404` | Member |
+| R4 | POST | /v1/trips/{id}/days | `{ "destination_id?", "date", "notes?", "order_index" }` | `201 { "id", "trip_id", "destination_id", "date", "notes", "order_index" }` | `400`, `401`, `404` | Member |
+| R9 | PATCH | /v1/trips/{id}/days/{day_id} | `{ "destination_id?", "date?", "notes?", "order_index?" }` | `200` updated day | `400`, `401`, `404` | Member |
 | R9 | DELETE | /v1/trips/{id}/days/{day_id} | — | `204` | `401`, `404` | Member |
 | R4 | POST | /v1/trips/{id}/days/{day_id}/activities | `{ "title", "order_index" }` | `201 { "id", "day_id", "title", "order_index" }` | `400`, `401`, `404` | Member |
 | R9 | PATCH | /v1/trips/{id}/days/{day_id}/activities/{activity_id} | `{ "title?", "order_index?" }` | `200` updated activity | `400`, `401`, `404` | Member |
@@ -163,7 +166,8 @@ Simple notes:
 - `GET /v1/trips` shows the list of saved trips on the home page. Upcoming trips appear first.
 - `GET /v1/trips/{id}` returns the full trip, including destinations and itinerary days, so the app can render one trip in one request.
 - Validation errors use `400` with a simple field message, such as `{"field":"end_date","message":"required"}`.
-- The app uses a client-side save warning and undo flow for `R6`, `R10`, and `R11`.
+- The app uses a client-side save warning and undo flow for `R6`, `R10`, and `R11`. The app stores the previous data for at least 10 seconds. If the user selects the undo button in that time, the app restores to the previous version for the last change made.
+- `destination_id` is optional and nullable.
 
 ---
 

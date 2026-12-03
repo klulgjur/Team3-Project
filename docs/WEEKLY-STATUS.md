@@ -8,7 +8,7 @@ This is the one file your instructor checks each week. Keep each entry short: so
 
 ---
 
-## Week 7 — 12/01/26
+## Week 7 — 12/02/26
 
 - **Done:**
   - Kristiana: 
@@ -20,7 +20,7 @@ This is the one file your instructor checks each week. Keep each entry short: so
 - **Next:** Complete final test build and have team review changes made. 
 - **Blockers:** None.
 - **Open questions:** None.
-- **AI use:** Used AI to perform additional cross check. 
+- **AI use:** Used AI to perform additional cross check and T0-8 for the final test build.
 - **Change request:** None.
 - **Instructor response:** **
 

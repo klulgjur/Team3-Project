@@ -11,13 +11,18 @@ This is the one file your instructor checks each week. Keep each entry short: so
 ## Week 7 — 12/01/26
 
 - **Done:**
-  - Kristiana: Resolved cross-check findings needing review. Made additional changes based on last week's validation build. Made changes to style-guide.md to be more specific/detailed. 
-- **Next:** Team to review the gap log as well as changes made to the documents. 
+  - Kristiana: 
+    - Resolved cross-check findings needing review. 
+    - Made additional changes based on last week's validation build. 
+    - Made changes to style-guide.md to be more specific/detailed. 
+    - Performed additional cross check to verify consistency across documents
+  *In Progress* Part B: Final Test Build (T0-T8 complete)
+- **Next:** Complete final test build and have team review changes made. 
 - **Blockers:** None.
 - **Open questions:** None.
-- **AI use:** Used AI to perform the P1 tasks for the validation build.
+- **AI use:** Used AI to perform additional cross check. 
 - **Change request:** None.
-- **Instructor response:** *jLyst: Approved*
+- **Instructor response:** **
 
 ---
 

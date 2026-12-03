@@ -32,7 +32,7 @@ This document turns the Spec's nouns into data and its user actions into endpoin
 
 | Field | Type | Key | Required? | Req ID |
 |-------|------|-----|-----------|--------|
-| id | uuid | PK | Yes | R1, R5, R7 |
+| id | uuid | PK | Yes | R1, R5, R7, R12, R13, R14 |
 | email | text | Unique | Yes | R1, R7 |
 
 **Entity: Trip**
@@ -168,6 +168,7 @@ Simple notes:
 - Validation errors use `400` with a simple field message, such as `{"field":"end_date","message":"required"}`.
 - The app uses a client-side save warning and undo flow for `R6`, `R10`, and `R11`. The app stores the previous data for at least 10 seconds. If the user selects the undo button in that time, the app restores to the previous version for the last change made.
 - `destination_id` is optional and nullable.
+- When a trip is created, create one itinerary Day for every calendar date from start_date through end_date, inclusive, in chronological order. Each Day belongs to the new trip and has its date and order index set.
 
 ---
 

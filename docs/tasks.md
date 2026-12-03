@@ -10,16 +10,16 @@ This task list follows the Trip Planner specification, build plan, and Data & AP
 
 | ID | Task | Priority | Traces to (R# / ADR) | Depends on | Done when | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| T0 | Set up the Vue app using the collection-template starter | P1 | ADR-00 | — | The starter pages open in a browser without errors in the console. | Not started |
-| T1 | Prepare simulated data for users, trips, destinations, days, and activities. Note: use sample user for created trips until T2. | P1 | ADR-00, R1, R3, R4, R5 | T0 | `data.js` can save and load a sample trip with its destinations and activities. | Not started |
-| T2 | Create the welcome page and simulated email login/account creation | P1 | ADR-01, R5, R12 | T0, T1 | Users can open `/welcome` and enter an email on `/welcome/login` to either login or be prompted to create a new account without a password. | Not started |
-| T3 | Create the My Account page | P1 | R13, ADR-04 | T2 | A logged-in user can open `/myaccount` and see their email; a logged-out user cannot access the page. | Not started |
-| T4 | Create My Trips page | P1 | R5, R8, ADR-02 | T1, T2 | `/mytrips` shows saved trips, with the nearest upcoming trip first. | Not started |
-| T5 | Build the new-trip form | P1 | R1 | T1, T4 | A trip named “NYC 2027” with dates January 15–21, 2027 can be saved and appears on My Trips. | Not started |
-| T6 | Validate required trip details before saving | P1 | R2 | T5 | A trip with missing start, end date, or title does not save, and the missing field is highlighted. | Not started |
-| T7 | Create the detailed daily itinerary view | P1 | R4, ADR-03 | T1 | A user can click on a trip card to open `/mytrips/:id` and view each day of the trip in separate cards | Not started |
-| T8 | Add destinations with start and end dates | P1 | R3 | T5, T6, T7 | Manhattan (January 15–17) and Buffalo (January 18–21) both appear on the saved trip. | Not started |
-| T9 | Add activities to the selected itinerary day | P1 | R4 | T7, T8 | “Empire State Building Tour” added to January 16 appears under January 16 after saving. | Not started |
+| T0 | Set up the Vue app using the collection-template starter | P1 | ADR-00 | — | The starter pages open in a browser without errors in the console. | Done |
+| T1 | Prepare simulated data for users, trips, destinations, days, and activities. Note: use sample user for created trips until T2. | P1 | ADR-00, R1, R3, R4, R5 | T0 | `data.js` can save and load a sample trip with its destinations and activities. | Done |
+| T2 | Create the welcome page and simulated email login/account creation | P1 | ADR-01, R5, R12 | T0, T1 | Users can open `/welcome` and enter an email on `/welcome/login` to either login or be prompted to create a new account without a password. | Done |
+| T3 | Create the My Account page | P1 | R13, R14, ADR-04 | T2 | A logged-in user can open `/myaccount` and see their email; a logged-out user cannot access the page. | Done |
+| T4 | Create My Trips page | P1 | R5, R8, ADR-02 | T1, T2 | `/mytrips` shows saved trips, with the nearest upcoming trip first. | Done |
+| T5 | Build the new-trip form | P1 | R1 | T1, T4 | A trip named “NYC 2027” with dates January 15–21, 2027 can be saved and appears on My Trips. | Done |
+| T6 | Validate required trip details before saving | P1 | R2 | T5 | A trip with missing start, end date, or title does not save, and the missing field is highlighted. | Done |
+| T7 | Create the detailed daily itinerary view | P1 | R4, ADR-03 | T1 | A user can click on a trip card to open `/mytrips/:id` and view each day of the trip in separate cards | Done |
+| T8 | Create button to add destinations with start and end dates. | P1 | R3, R15, ADR-05 | T5, T6, T7 | Manhattan (January 15–17) and Buffalo (January 18–21) appear on the appropriate day cards for a trip that starts January 15 and ends January 21. | Done |
+| T9 | Create button to add activities to the selected itinerary day | P1 | R4 | T7, T8 | “Empire State Building Tour” added to January 16 appears under January 16 after saving. | Not started |
 | T10 | Load saved trip details when users return | P1 | R5 | T4, T7, T8, T9 | Reopening a trip shows its saved name, dates, destinations, days, and activities. | Not started |
 | T11 | Handle save errors without losing entered information | P1 | R6 | T5, T9 | Failure to save displays an error message, preserves the entered information, and allows user to retry | Not started |
 | T12 | Warn users before leaving with unsaved changes | P1 | R10 | T11 | Leaving a page after making changes asks whether to save or discard them. | Not started |
@@ -77,10 +77,11 @@ Complete this section during Weeks 6–7 when build or testing results identify 
 
 | What the agent got wrong or guessed | Which document & section caused it | Fix applied | Fixed in re-run? |
 | --- | --- | --- | --- |
-| Unclear implementation boundary in T1: create trip requires User ID, but login behavior associated with T2. | tasks.md Section 1: Task List | Added note to T1 to associate created trips with a sample user until T2. | — |
-| Unspecified behavior for known email when logging in | tasks.md Section 1: Task List | Included R12 in specification.md and new API Endpoint for R12 in data-api-design.md | - |
-| Agent displayed logged-in user email at top of page in navbar | Agent assumption not specified in documents | Created ADR-04 in plan.md | - |
+| Unclear implementation boundary in T1: create trip requires User ID, but login behavior associated with T2. | tasks.md Section 1: Task List | Added note to T1 to associate created trips with a sample user until T2. | Yes |
+| Unspecified behavior for known email when logging in | tasks.md Section 1: Task List | Included R12 in specification.md and new API Endpoint for R12 in data-api-design.md | Yes |
+| Agent displayed logged-in user email at top of page in navbar | Agent assumption not specified in documents | Created ADR-04 in plan.md | Yes |
 | Failure to save triggers not specified in order to complete T11 | tasks.md Section 1: Task List | Changed "Done When" condition to be more specific | - |
+| Destinations appeared at the top of the trip and not within the day cards | specification.md and plan.md | Created R15 and ADR-05 to clarify the role of destinations in the application | - | 
 
 ## 4. Build Notes (Week 8)
 

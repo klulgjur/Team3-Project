@@ -1,0 +1,398 @@
+:root {
+  --color-primary: #161727;
+  --color-secondary: #474c80;
+  --color-accent: #a8c8dc;
+  --color-neutral-accent: #b5bcc1;
+  --color-surface: #ffffff;
+  --color-text: #000000;
+  --color-background: #f5f3f5;
+  --color-error: #800808;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+}
+
+h1 {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 400;
+}
+
+#app > main {
+  align-self: center;
+  max-width: 1200px;
+  padding: var(--space-3);
+  width: 100%;
+}
+
+.app-header {
+  background: var(--color-primary);
+  color: var(--color-surface);
+  padding: 0 var(--space-3);
+}
+
+.app-header-top,
+.app-header-nav {
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.app-header-top {
+  padding: var(--space-2) 0;
+}
+
+.app-title {
+  color: var(--color-surface);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.app-header-nav {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+  min-height: 48px;
+}
+
+.app-header-nav-account-links {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.app-header-nav a,
+.nav-logout {
+  background: transparent;
+  border: 0;
+  color: var(--color-surface);
+  cursor: pointer;
+  font: inherit;
+  padding: var(--space-1) 0;
+}
+
+.app-header-nav a:hover,
+.nav-logout:hover {
+  color: var(--color-neutral-accent);
+}
+
+.app-header-nav a.router-link-active {
+  color: var(--color-accent);
+}
+
+.app-header-nav a:focus-visible,
+.nav-logout:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.session-error {
+  background: var(--color-surface);
+  border: 1px solid var(--color-error);
+  border-radius: 10px;
+  color: var(--color-error);
+  padding: var(--space-1);
+}
+
+.page-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-neutral-accent);
+  border-radius: 10px;
+  margin: var(--space-3) auto;
+  padding: var(--space-4);
+}
+
+.welcome-page {
+  max-width: 800px;
+}
+
+.welcome-intro {
+  font-size: 24px;
+  margin: var(--space-3) 0;
+}
+
+.auth-card {
+  max-width: 600px;
+}
+
+.account-card {
+  max-width: 600px;
+}
+
+.account-email {
+  font-size: 24px;
+}
+
+.trip-list-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: flex-end;
+  margin-bottom: var(--space-3);
+}
+
+.trip-create-action {
+  margin-bottom: var(--space-3);
+}
+
+.trip-list-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.trip-list-control select {
+  min-width: 200px;
+}
+
+.trip-list-control select option:hover,
+.trip-list-control select option:checked {
+  background: var(--color-secondary);
+  color: var(--color-surface);
+}
+
+.trip-section + .trip-section {
+  margin-top: var(--space-4);
+}
+
+.trip-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.trip-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-neutral-accent);
+  border-radius: 10px;
+  padding: var(--space-3);
+}
+
+.trip-card-link {
+  display: block;
+}
+
+.trip-card:hover {
+  border-color: var(--color-primary);
+}
+
+.trip-card-title {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 var(--space-2);
+}
+
+.trip-card-dates,
+.trip-empty-state {
+  margin: 0;
+}
+
+.trip-back-link {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+}
+
+.trip-itinerary-header {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+
+.trip-itinerary-header h2 {
+  margin: 0;
+}
+
+.trip-itinerary {
+  margin-top: var(--space-3);
+}
+
+.trip-day-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.trip-day-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-neutral-accent);
+  border-radius: 10px;
+  padding: var(--space-3);
+}
+
+.trip-day-title {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 var(--space-2);
+}
+
+.trip-day-destination {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 var(--space-2);
+}
+
+.trip-day-activities {
+  margin: 0;
+  padding-left: var(--space-3);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.auth-form label {
+  font-size: 16px;
+}
+
+.app-field {
+  background: var(--color-surface);
+  border: 1px solid var(--color-neutral-accent);
+  border-radius: 10px;
+  color: var(--color-text);
+  font: inherit;
+  min-height: 48px;
+  padding: var(--space-1) var(--space-2);
+}
+
+.app-field:focus {
+  border: 2px solid var(--color-accent);
+  outline: none;
+}
+
+.app-field.app-field-error,
+.app-field.app-field-error:focus {
+  border: 2px solid var(--color-error);
+}
+
+.app-field:disabled {
+  background: var(--color-background);
+}
+
+.app-button {
+  align-items: center;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  justify-content: center;
+  padding: 15px;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.app-button-primary {
+  background: var(--color-secondary);
+  border: 1px solid var(--color-secondary);
+  color: var(--color-surface);
+}
+
+.app-button-primary:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.app-button-secondary {
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+.app-button-secondary:hover {
+  background: var(--color-background);
+}
+
+.app-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.app-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.account-not-found,
+.form-error,
+.form-message {
+  margin-top: var(--space-2);
+}
+
+.form-error,
+.account-not-found {
+  color: var(--color-error);
+}
+
+a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.collection-card-image {
+  height: 180px;
+}
+
+.collection-description {
+  display: -webkit-box;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.item-detail-image {
+  max-height: 320px;
+}
+
+@media (max-width: 600px) {
+  #app > main {
+    padding: var(--space-2);
+  }
+
+  .trip-list-controls {
+    align-items: flex-end;
+    flex-direction: column;
+  }
+
+  .trip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-card {
+    padding: var(--space-2);
+  }
+
+  .app-header {
+    padding: 0 var(--space-2);
+  }
+}

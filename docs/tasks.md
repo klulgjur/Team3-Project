@@ -2,7 +2,7 @@
 
 > **When:** Week 5, with updates in Weeks 6–8 · **Owner:** Delivery Lead
 >
-> **Approved on:** Pending team review · **by:** Delivery Lead KL · Architecture Lead MR · Product Owner MM
+> **Approved on:** 11/16/2026  · **by:** Delivery Lead KL · Architecture Lead MR · Product Owner MM
 
 This task list follows the Trip Planner specification, build plan, and Data & API Design. Each task includes a requirement reference and a clear way to verify the result. The team will review the draft before the Week 6 build.
 

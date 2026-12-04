@@ -22,7 +22,7 @@ This is the one file your instructor checks each week. Keep each entry short: so
 - **Open questions:** None.
 - **AI use:** Used AI to perform additional cross check and T0-8 for the final test build.
 - **Change request:** None.
-- **Instructor response:** **
+- **Instructor response:** *jLyst: Approved*
 
 ---
 

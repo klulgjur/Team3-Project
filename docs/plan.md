@@ -45,13 +45,14 @@ A simple web app for users to organize and plan trips. Users log in to view thei
 | 1 | Data 'data.js' | - | Simulated Backend | R1-14 | P1 |
 | 2 | Main/Welcome screen | /welcome | For users who aren't logged in, shows a sign in/sign up page with an brief intro to the web app's purpose. | R5 | P1 |
 | 3 | Login/Signup screen | /welcome/login | Allows users to create an account and log in to their account using a simulated login. | R7, R12 | P1 |
-| 4 | "My Trips" Page | /mytrips | Shows logged in user's created trips, with upcoming trips appearing at the top. Allows users to create new trips and delete trips. This is the "main screen" for logged in users. | R5, R8| P1 |
-| 5 | Create Trip Screen | /mytrips/new | Allows users to enter a name and the dates for a trip before saving and allowing users to add destinations, activities, and notes to each day of the trip. | R1, R2, R3, R6, R10 | P1 |
-| 6 | Trip Itinerary Screen | /mytrips/:id | Shows users detailed trip information, along with a vertical itinerary, with each day of the trip represented as a horizontal card. Users can add activities and notes to each day using an add button that appears in the bottom of each day card. These activities/notes appear in a list within the card. A small "X" button that appears next to each activity is used to remove the activity. A pencil icon appears next to each destination to edit the destination or remove it. Users can add destinations to the trip using a button that appears at the top right of the itinerary. An undo button appears at the top of the screen after any changes have been made, and allows the user to undo the last performed action. | R3, R4, R5, R8, R15 | P1 |
-| 7 | Add activity/destination screen | /mytrips/:id/destination/new | Form to add a destination or activity to a trip itinerary. | R3, R4, R15 | P1 |
-| 8 | Edit Trip Screen | /mytrips/:id/edit | Allows users to edit general details of an existing trip, similar to create trip screen. | R9, R10 | P2 |
-| 9 | Error Screen | - | Alerts users when there are missing required fields, unsaved changes, or other errors. | R2, R6, R10, R15 | P1 |
-| 10 | My Account page | /myaccount | Shows the logged-in user's email address; does not show the email to logged-out users. | R13, R14 | P1 |
+| 4 | My Account page | /myaccount | Shows the logged-in user's email address; does not show the email to logged-out users. | R13, R14 | P1 |
+| 5 | "My Trips" Page | /mytrips | Shows logged in user's created trips, with upcoming trips appearing at the top. Allows users to create new trips and delete trips. This is the "main screen" for logged in users. | R5, R8| P1 |
+| 6 | Create Trip Screen | /mytrips/new | Allows users to enter a name and the dates for a trip before saving and allowing users to add destinations, activities, and notes to each day of the trip. | R1, R2, R3, R6, R10 | P1 |
+| 7 | Trip Itinerary Screen | /mytrips/:id | Shows users detailed trip information, along with a vertical itinerary, with each day of the trip represented as a horizontal card. Users can add activities and notes to each day using an add button that appears in the bottom of each day card. These activities/notes appear in a list within the card. A small "X" button that appears next to each activity is used to remove the activity. A pencil icon appears next to each destination to edit the destination or remove it. Users can add destinations to the trip using a button that appears at the top right of the itinerary. An undo button appears at the top of the screen after any changes have been made, and allows the user to undo the last performed action. | R3, R4, R5, R8, R15 | P1 |
+| 8 | Add activity/destination screen | /mytrips/:id/destination/new | Form to add a destination or activity to a trip itinerary. | R3, R4, R15 | P1 |
+| 9 | Edit Trip Screen | /mytrips/:id/edit | Allows users to edit general details of an existing trip, similar to create trip screen. | R9, R10 | P2 |
+| 10 | Error Screen | - | Alerts users when there are missing required fields, unsaved changes, or other errors. | R2, R6, R10, R15 | P1 |
+
 
 **Why this order:** Application build order is organized in the order that a user would interact with the application from start to finish for creating a simple trip itinerary. This allows us to ensure the main functionality of the app is prioritized prior to any additional features. 
 
@@ -63,7 +64,7 @@ A simple web app for users to organize and plan trips. Users log in to view thei
 
 | Risk or assumption | Likelihood | Impact | Mitigation |
 |--------------------|------------|--------|------------|
-| Users may accidentally delete a trip or activity, or make unwanted changes. | Medium | High | Alert users when deleting something, alowing users to confirm the action. Include an "Undo" option that is available for at least 10 seconds to restore the previous state. |
+| Users may accidentally delete a trip or activity, or make unwanted changes. | Medium | High | Alert users when deleting something, allowing users to confirm the action. Include an "Undo" option that is available for at least 10 seconds to restore the previous state. |
 | Users may forget to save changes made to a trip. | High | High | Alert users of unsaved changes before leaving the page, and allow users to save before continuing. |
 | Users may have trouble finding a specific trip among their created trips. | Low to Medium | Medium | Allow users to search their created trips with a search box. |
 | Web app might not display properly on different screen sizes | High | Medium | Test app at various screen sizes to ensure layout is responsive. |

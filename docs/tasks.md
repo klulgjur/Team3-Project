@@ -26,7 +26,7 @@ This task list follows the Trip Planner specification, build plan, and Data & AP
 | T13 | Verify page loading performance | P1 | R8 | T4, T10 | Browser tests show the My Trips and trip-details pages each load in under 10 seconds. | Done |
 | T14 | Conduct prototype test on 4+ users | P1 | R7 | - | At least 3 of 4 users complete the trip-planning task without assistance. | In-Progress |
 | T15 | Support edits to trips and activities | P2 | R9 | T10 | Changing a trip's end date from January 21 to January 22 is still saved after reopening the trip. Deleting a destination removes it from the itinerary. Clicking and dragging activities moves them within a day card. Activities can be added or removed from each day card. | Done |
-| T16 | Implement and test the undo feature for trips and activities | P2 | R11 | T15 | After deleting or making changes to a trip or activity, Undo stays available for at least 10 seconds and restores to the previous version of the edited item when clicked. | Blocked |
+| T16 | Implement and test the undo feature for trips and activities | P2 | R11 | T15 | After deleting or making changes to a trip or activity, Undo stays available for at least 10 seconds and restores to the previous version of the edited item when clicked. | Done |
 
 **Status note:** Statuses are provisional until the team confirms development progress. Update any task already in progress or completed before approval.
 
@@ -96,6 +96,6 @@ Complete this section during Weeks 6–7 when build or testing results identify 
 
 ## SVC Self-Check
 
-- **Simple:** Each task begins with an action and includes a verifiable completion check. The team should confirm that every task is small enough to finish within one day.
-- **Valuable:** Every task links to a requirement or architecture decision.
-- **Complete:** All 13 P1 requirements have proposed tasks. The cross-check findings are resolved and the Tasks document approval is recorded in the header.
+- [x] **Simple:** Each task begins with an action and includes a verifiable completion check. The team should confirm that every task is small enough to finish within one day.
+- [x] **Valuable:** Every task links to a requirement or architecture decision.
+- [x] **Complete:** All 13 P1 requirements have proposed tasks. The cross-check findings are resolved and the Tasks document approval is recorded in the header.

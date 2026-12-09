@@ -12,14 +12,15 @@ This is the one file your instructor checks each week. Keep each entry short: so
 
 - **Done:**
   - Kristiana:
-    - Prepared the final test-build draft and task implementation review.
+    - Prepared the final test-build and task implementation review.
+    - Verified P1 acceptance tests
   - Mi:
     - Align documents so they are not contraticting each other.
     - Put reapprove date on documents edits.
-- **Next:** Verify every P1 acceptance test, complete T14 with at least 4 users, publish the app, finish the task statuses and Build Notes, then begin portfolio items.
-- **Blockers:** T14 is not started; the live URL and final P1 review are pending.
-- **Open questions:** Are T15 and T16 complete after actual teammate verification, and is the published app ready for final sign-off?
-- **AI use:** Used AI to prepare the final test-build draft. Used AI to find contradicting documents information. 
+- **Next:** Complete T14 with at least 4 users, publish the app, finish the task statuses and Build Notes, then begin portfolio items.
+- **Blockers:** T14 needs completed (in progress); live URL pending.
+- **Open questions:** Are T15 and T16 complete after actual teammate verification, and is the published app ready for final sign-off? Yes, 15/16 are complete. 14 involves user testing and does not impact completion of 15/16 which is why it was temporarily skipped in the build process. 
+- **AI use:** Used AI to prepare the final test-build. Used AI to find contradicting documents information. 
 - **Change request:** None.
 - **Instructor response:** **
 

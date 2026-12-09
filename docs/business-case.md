@@ -16,7 +16,7 @@ The Business Case answers one question: *should we do this at all?* Keep it to a
 
 **What's wrong today?** *Planning trip can be stressful as their are many things to consider, such as buying tickets, stay accommodations, itineraries, and making sure to be in budget. Trip planning documents can often be spread out across different app such as notes, spreadsheets, or group chats, which can make it hard to organize, especially if you are needing to communicate with multiple people about plans. Already existing travel applications may either cost extra or may have to many complex features that can frustrate trip planner out even more.*
 
-**How will we know it worked?** *70% of users plan a trip to completion within the first month.*
+**How will we know it worked?** *75% of users plan a trip to completion within the first month.*
 
 ---
 

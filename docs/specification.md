@@ -2,9 +2,9 @@
 
 > **When:** Week 1 (Section 0), Week 2 (the rest), refined in Week 3 · **Owner:** Product Owner - Mi Meh · **Done when:** every item in the SVC Self-Check at the end is true.
 >
-> **Version:** 1.0
+> **Version:** 1.1
 >
-> **Approved on:** 11/04/26 **by:** Product Owner MM · Architecture Lead MR · Delivery Lead KL
+> **Approved on:** 12/9/26 **by:** Product Owner MM · Architecture Lead MR · Delivery Lead KL
 >
 > **Filled-in Example:** `docs/examples/specification-example.md`
 
@@ -26,7 +26,7 @@ The Spec is the source of truth for *what* you're building. Write it so a teamma
 
 ## 1. Problem & Evidence
 
-**Problem and success:** *Users with an upcoming trip having the need to plan for multiple days, where documents are spread out on spreadsheets, and notes app, making planning less organized and stressful. Success: By week 8, all of the main features work, and 70% of test users are able to plan a trip to completion on their own within the first month of app launch. *
+**Problem and success:** *Users with an upcoming trip having the need to plan for multiple days, where documents are spread out on spreadsheets, and notes app, making planning less organized and stressful. Success: By week 8, all of the main features work, and 75% of test users are able to plan a trip to completion on their own within the first month of app launch. *
 
 **Evidence:** *(3–5 short conversations or observations with people like your user, outside your team, plus the Week 3 prototype test. Real quotes or what you saw, not opinions.)*
 
@@ -101,7 +101,7 @@ The Spec is the source of truth for *what* you're building. Write it so a teamma
 | R4 |When users add an activity to a day, the system will add it to that day's itinerary |P1 |Add "Empire State Building Tour" to January 16 -> Appears under January 16 Itinerary |ASSUMPTION |
 | R5 |When user open that app, the system should show the saved trip, with upcoming trip listed first. After opening trip, the system should show the trip details. |P1 |User create trips for January and March -> January trip is listed first, trip detailed is saved and correct after reopening the app | E2 |
 | R6 |If trip fails to save, the system will pop up an error, keep the entered data on screen and let the user retry to save. |P1 |User trip failed to save -> Error screen pop up, data is still there, User is able to try to save it again |ASSUMPTION |
-| R7 |When a first time user is trying to create a trip to completion, the system should let them finish without trying to help |P1 | Test prototype with 4+ users -> 70% plan a trip to completion without assistance |E3 |
+| R7 |When a first-time user tries to create a trip to completion, the system shall let the user finish without assistance. |P1 |Test at least 4 users without helping them -> At least 75% of the testers complete the trip-planning task. For exactly 4 testers, at least 3 must complete it without assistance. |E3 |
 | R8 |The system should display the home screen and the trip details in under 10 seconds. |P1 |Open app and Trip details -> Home screen and Home screen -> Trip details is loaded in under 10 seconds |ASSUMPTION |
 | R9 |When the user make edits to the trip details or adds new activities, the system shall save those changes. |P2 | User edits the dates from "January 15-21" to "January 15-22" -> New date is saved and shown when reopening the trip details |E1|
 | R10 |When a user leaves the screen with unsaved edits, the system will prompt user to either save or discard changes. |P1 |Edit the trip activities/create trip/add destination, click back button without saving -> System show "Save Changes?" with yes or no buttons. |Constitution #2|

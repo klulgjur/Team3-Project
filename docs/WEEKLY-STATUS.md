@@ -11,12 +11,15 @@ This is the one file your instructor checks each week. Keep each entry short: so
 ## Week 8 — 12/08/26
 
 - **Done:**
-  - Kristiana: 
-    - Completed the Final Test Build
-- **Next:** Have team review changes made and begin portfolio items. 
-- **Blockers:** Team must review build and review changes from week 6-8 builds. 
-- **Open questions:** None.
-- **AI use:** Used AI to perform remaining tasks for the final test build.
+  - Kristiana:
+    - Prepared the final test-build draft and task implementation review.
+  - Mi:
+    - Align documents so they are not contraticting each other.
+    - Put reapprove date on documents edits.
+- **Next:** Verify every P1 acceptance test, complete T14 with at least 4 users, publish the app, finish the task statuses and Build Notes, then begin portfolio items.
+- **Blockers:** T14 is not started; the live URL and final P1 review are pending.
+- **Open questions:** Are T15 and T16 complete after actual teammate verification, and is the published app ready for final sign-off?
+- **AI use:** Used AI to prepare the final test-build draft. Used AI to find contradicting documents information. 
 - **Change request:** None.
 - **Instructor response:** **
 

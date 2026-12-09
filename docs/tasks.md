@@ -13,7 +13,7 @@ This task list follows the Trip Planner specification, build plan, and Data & AP
 | T0 | Set up the Vue app using the collection-template starter | P1 | ADR-00 | — | The starter pages open in a browser without errors in the console. | Done |
 | T1 | Prepare simulated data for users, trips, destinations, days, and activities. Note: use sample user for created trips until T2. | P1 | ADR-00, R1, R3, R4, R5 | T0 | `data.js` can save and load a sample trip with its destinations and activities. | Done |
 | T2 | Create the welcome page and simulated email login/account creation | P1 | ADR-01, R5, R12 | T0, T1 | Users can open `/welcome` and enter an email on `/welcome/login` to either login or be prompted to create a new account without a password. | Done |
-| T3 | Create the My Account page | P1 | R13, R14, ADR-04 | T2 | A logged-in user can open `/myaccount` and see their email; a logged-out user cannot access the page. | Done |
+| T3 | Create the My Account page and logout behavior | P1 | R13, R14, ADR-04 | T2 | A logged-in user can open `/myaccount` and see their email. Logging out removes the logged-in state, and the logout link is available to logged-in users. A logged-out user who directly visits `/#/myaccount` is redirected to `/welcome/login`. | Done |
 | T4 | Create My Trips page | P1 | R5, R8, ADR-02 | T1, T2 | `/mytrips` shows saved trips, with the nearest upcoming trip first. | Done |
 | T5 | Build the new-trip form | P1 | R1 | T1, T4 | A trip named “NYC 2027” with dates January 15–21, 2027 can be saved and appears on My Trips. | Done |
 | T6 | Validate required trip details before saving | P1 | R2 | T5 | A trip with missing start, end date, or title does not save, and the missing field is highlighted. | Done |
@@ -24,9 +24,9 @@ This task list follows the Trip Planner specification, build plan, and Data & AP
 | T11 | Handle save errors without losing entered information | P1 | R6 | T5, T9 | Failure to save displays an error message, preserves the entered information, and allows user to retry | Done |
 | T12 | Warn users before leaving with unsaved changes | P1 | R10 | T11 | Leaving a page after making changes asks whether to save or discard them. | Done |
 | T13 | Verify page loading performance | P1 | R8 | T4, T10 | Browser tests show the My Trips and trip-details pages each load in under 10 seconds. | Done |
-| T14 | Conduct prototype test on 4+ users | P1 | R7 | - | At least 3 of 4 users complete the trip-planning task without assistance. | Not Started |
+| T14 | Conduct prototype test on 4+ users | P1 | R7 | - | At least 3 of 4 users complete the trip-planning task without assistance. | In-Progress |
 | T15 | Support edits to trips and activities | P2 | R9 | T10 | Changing a trip's end date from January 21 to January 22 is still saved after reopening the trip. Deleting a destination removes it from the itinerary. Clicking and dragging activities moves them within a day card. Activities can be added or removed from each day card. | Done |
-| T16 | Implement and test the undo feature for trips and activities | P2 | R11 | T15 | After deleting or making changes to a trip or activity, Undo stays available for at least 10 seconds and restores to the previous version of the edited item when clicked. | Done |
+| T16 | Implement and test the undo feature for trips and activities | P2 | R11 | T15 | After deleting or making changes to a trip or activity, Undo stays available for at least 10 seconds and restores to the previous version of the edited item when clicked. | Blocked |
 
 **Status note:** Statuses are provisional until the team confirms development progress. Update any task already in progress or completed before approval.
 
@@ -42,14 +42,17 @@ The table traces each P1 requirement from the Specification to the Data & API De
 | R4 | Day and Activity; endpoints for adding days and activities | Screens 1, 6; ADR-03; screen 7 needs R4 listed | T1, T7, T9 |
 | R5 | User and Trip; `GET /v1/me`, `/v1/trips`, `/v1/trips/{id}` | Screens 1–4, 6; ADR-01, ADR-02 | T1, T2, T4, T10 |
 | R6 | Save-error message and retry handled in the app | Screen 5; screen 9 is currently P2 | T11 |
-| R7 | Simulated login; `POST /v1/login`; usability test | Screen 3; ADR-01 | T2, T13 |
-| R8 | Trip-list and trip-detail data; browser loading test | Screens 4, 6 | T4, T14 |
+| R7 | Simulated login; `POST /v1/login`; usability test | Screen 3; ADR-01 | T14 |
+| R8 | Trip-list and trip-detail data; browser loading test | Screens 4, 6 | T13 |
+| R10 | Unsaved-change warning | Screens 5, 6, 8, 9; ADR-06 | T12 |
 | R12 | User; `POST /v1/users` | Screen 3; ADR-01 | T2 |
 | R13 | User email display; My Account page | Screen 10; ADR-04 | T3 |
+| R14 | Logged-out redirect from `/#/myaccount` | Screen 10; ADR-04 | T3 |
+| R15 | Destination dates within the trip range | Screens 6, 7, 9; ADR-05 | T8 |
 
-**Result:** All ten P1 requirements have proposed task coverage. The document references are identified, but the issues below must be reviewed before the cross-check can be considered complete.
+**Result:** All 13 P1 requirements (R1–R8, R10, R12–R15) have proposed task coverage.
 
-### Cross-check findings requiring team review **All resolved**
+### Cross-check findings
 
 1. **Database choice:** The Plan leaves the database blank in ADR-00. The Data & API Design says PostgreSQL through Supabase, but also says the backend is simulated. The team should confirm whether Supabase is only the intended future database or part of the Week 6 implementation.
 **Resolved 12/01/26 KL**
@@ -95,4 +98,4 @@ Complete this section during Weeks 6–7 when build or testing results identify 
 
 - **Simple:** Each task begins with an action and includes a verifiable completion check. The team should confirm that every task is small enough to finish within one day.
 - **Valuable:** Every task links to a requirement or architecture decision.
-- **Complete:** All ten P1 requirements have proposed tasks. The cross-check findings and approval remain open.
+- **Complete:** All 13 P1 requirements have proposed tasks. The cross-check findings are resolved and the Tasks document approval is recorded in the header.

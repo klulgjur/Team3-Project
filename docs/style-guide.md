@@ -2,9 +2,9 @@
 
 > **When:** Week 2, alongside the Spec · **Owner:** Delivery Lead (whole team approves) · **Done when:** every item in the SVC Self-Check at the end is true.
 >
-> **Version:** 1.0
+> **Version:** 1.1
 >
-> **Approved on:** 11/4/26 **by:** Delivery Lead KL · Product Owner MiM · Architecture Lead MR
+> **Approved on:** 12/9/26 **by:** Delivery Lead KL · Product Owner MM · Architecture Lead MR
 >
 > **Filled-in Example:** `docs/examples/style-guide-example.md`
 

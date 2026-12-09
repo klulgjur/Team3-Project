@@ -2,9 +2,9 @@
 
 > **When:** Week 3 (Sections 1–2), Week 4 (Sections 3–4) · **Owner:** Architecture Lead (Done by Delivery Lead: Kristiana Lulgjuraj) (in a team of 4, the Plan owner) · **Done when:** every item in the SVC Self-Check at the end is true.
 >
-> **Version:** 1.0
+> **Version:** 1.1
 >
-> **Approved on:** 11/12/26 **by:** Architecture Lead MR · Product Owner MM · Delivery Lead KL
+> **Approved on:** 12/9/26 **by:** Architecture Lead MR · Product Owner MM · Delivery Lead KL
 >
 > **Filled-in Example:** `docs/examples/plan-example.md`
 

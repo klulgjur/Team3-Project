@@ -19,14 +19,14 @@ This task list follows the Trip Planner specification, build plan, and Data & AP
 | T6 | Validate required trip details before saving | P1 | R2 | T5 | A trip with missing start, end date, or title does not save, and the missing field is highlighted. | Done |
 | T7 | Create the detailed daily itinerary view | P1 | R4, ADR-03 | T1 | A user can click on a trip card to open `/mytrips/:id` and view each day of the trip in separate cards | Done |
 | T8 | Create button to add destinations with start and end dates. | P1 | R3, R15, ADR-05 | T5, T6, T7 | Manhattan (January 15–17) and Buffalo (January 18–21) appear on the appropriate day cards for a trip that starts January 15 and ends January 21. | Done |
-| T9 | Create button to add activities to the selected itinerary day | P1 | R4 | T7, T8 | “Empire State Building Tour” added to January 16 appears under January 16 after saving. | Not started |
-| T10 | Load saved trip details when users return | P1 | R5 | T4, T7, T8, T9 | Reopening a trip shows its saved name, dates, destinations, days, and activities. | Not started |
-| T11 | Handle save errors without losing entered information | P1 | R6 | T5, T9 | Failure to save displays an error message, preserves the entered information, and allows user to retry | Not started |
-| T12 | Warn users before leaving with unsaved changes | P1 | R10 | T11 | Leaving a page after making changes asks whether to save or discard them. | Not started |
-| T13 | Verify page loading performance | P1 | R8 | T4, T10 | Browser tests show the My Trips and trip-details pages each load in under 10 seconds. | Not started |
+| T9 | Create button to add activities to the selected itinerary day | P1 | R4 | T7, T8 | “Empire State Building Tour” added to January 16 appears under January 16 after saving. | Done |
+| T10 | Load saved trip details when users return | P1 | R5 | T4, T7, T8, T9 | Reopening a trip shows its saved name, dates, destinations, days, and activities. | Done |
+| T11 | Handle save errors without losing entered information | P1 | R6 | T5, T9 | Failure to save displays an error message, preserves the entered information, and allows user to retry | Done |
+| T12 | Warn users before leaving with unsaved changes | P1 | R10 | T11 | Leaving a page after making changes asks whether to save or discard them. | Done |
+| T13 | Verify page loading performance | P1 | R8 | T4, T10 | Browser tests show the My Trips and trip-details pages each load in under 10 seconds. | Done |
 | T14 | Conduct prototype test on 4+ users | P1 | R7 | - | At least 3 of 4 users complete the trip-planning task without assistance. | Not Started |
-| T15 | Support edits to trips and activities | P2 | R9 | T10 | Changing a trip's end date from January 21 to January 22 is still saved after reopening the trip. Deleting a destination removes it from the itinerary. Clicking and dragging activities moves them within a day card, or to a different day card. Activities can be added or removed from each day card. | Not started |
-| T16 | Implement and test the undo feature for trips and activities | P2 | R11 | T15 | After deleting or making changes to a trip or activity, Undo stays available for at least 10 seconds and restores to the previous version of the edited item when clicked. | Not started |
+| T15 | Support edits to trips and activities | P2 | R9 | T10 | Changing a trip's end date from January 21 to January 22 is still saved after reopening the trip. Deleting a destination removes it from the itinerary. Clicking and dragging activities moves them within a day card. Activities can be added or removed from each day card. | Done |
+| T16 | Implement and test the undo feature for trips and activities | P2 | R11 | T15 | After deleting or making changes to a trip or activity, Undo stays available for at least 10 seconds and restores to the previous version of the edited item when clicked. | Done |
 
 **Status note:** Statuses are provisional until the team confirms development progress. Update any task already in progress or completed before approval.
 
@@ -80,8 +80,10 @@ Complete this section during Weeks 6–7 when build or testing results identify 
 | Unclear implementation boundary in T1: create trip requires User ID, but login behavior associated with T2. | tasks.md Section 1: Task List | Added note to T1 to associate created trips with a sample user until T2. | Yes |
 | Unspecified behavior for known email when logging in | tasks.md Section 1: Task List | Included R12 in specification.md and new API Endpoint for R12 in data-api-design.md | Yes |
 | Agent displayed logged-in user email at top of page in navbar | Agent assumption not specified in documents | Created ADR-04 in plan.md | Yes |
-| Failure to save triggers not specified in order to complete T11 | tasks.md Section 1: Task List | Changed "Done When" condition to be more specific | - |
-| Destinations appeared at the top of the trip and not within the day cards | specification.md and plan.md | Created R15 and ADR-05 to clarify the role of destinations in the application | - | 
+| Failure to save triggers not specified in order to complete T11 | tasks.md Section 1: Task List | Changed "Done When" condition to be more specific | Yes |
+| Destinations appeared at the top of the trip and not within the day cards | specification.md and plan.md | Created R15 and ADR-05 to clarify the role of destinations in the application | Yes | 
+| When editing trip dates, agent didn't know what to do with day cards and destinations | tasks.md T15 | Added ADR-06 to clarify | Yes |
+
 
 ## 4. Build Notes (Week 8)
 

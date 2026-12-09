@@ -1,4 +1,4 @@
-import { getTrips } from '../data.js';
+import { getTrips, undoState } from '../data.js';
 
 export default {
   name: 'my-trips-page-component',
@@ -39,6 +39,7 @@ export default {
     }
 
     Vue.onMounted(loadTrips);
+    Vue.watch(() => undoState.revision, loadTrips);
 
     return { state, tripsBySection };
   },

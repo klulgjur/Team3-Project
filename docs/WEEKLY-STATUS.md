@@ -8,6 +8,20 @@ This is the one file your instructor checks each week. Keep each entry short: so
 
 ---
 
+## Week 8 — 12/08/26
+
+- **Done:**
+  - Kristiana: 
+    - Completed the Final Test Build
+- **Next:** Have team review changes made and begin portfolio items. 
+- **Blockers:** Team must review build and review changes from week 6-8 builds. 
+- **Open questions:** None.
+- **AI use:** Used AI to perform remaining tasks for the final test build.
+- **Change request:** None.
+- **Instructor response:** **
+
+---
+
 ## Week 7 — 12/02/26
 
 - **Done:**

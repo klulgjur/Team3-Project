@@ -1,4 +1,5 @@
 import { createDestination } from '../data.js';
+import { registerUnsavedChanges } from '../unsaved-changes.js';
 
 export default {
   name: 'destination-create-page-component',
@@ -13,7 +14,7 @@ export default {
       isSubmitting: false,
     });
 
-    async function submitDestination() {
+    async function saveDestination() {
       state.error = '';
       state.isSubmitting = true;
 
@@ -25,13 +26,35 @@ export default {
         });
       } catch (error) {
         state.error = error instanceof Error ? error.message : 'Could not save destination.';
-        return;
+        return false;
       } finally {
         state.isSubmitting = false;
       }
 
+      state.name = '';
+      state.startDate = '';
+      state.endDate = '';
+      return true;
+    }
+
+    async function submitDestination() {
+      if (!(await saveDestination())) {
+        return;
+      }
       router.push(`/mytrips/${route.params.id}`);
     }
+
+    const unregisterUnsavedChanges = registerUnsavedChanges({
+      isDirty: () => Boolean(state.name || state.startDate || state.endDate),
+      save: saveDestination,
+      discard: () => {
+        state.name = '';
+        state.startDate = '';
+        state.endDate = '';
+        state.error = '';
+      },
+    });
+    Vue.onUnmounted(unregisterUnsavedChanges);
 
     return { state, submitDestination };
   },

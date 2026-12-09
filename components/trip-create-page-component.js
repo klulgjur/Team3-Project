@@ -1,4 +1,5 @@
 import { createTrip } from '../data.js';
+import { registerUnsavedChanges } from '../unsaved-changes.js';
 
 export default {
   name: 'trip-create-page-component',
@@ -28,10 +29,10 @@ export default {
       return Object.keys(fieldErrors).length === 0;
     }
 
-    async function submitTrip() {
+    async function saveTrip() {
       state.error = '';
       if (!validateFields()) {
-        return;
+        return false;
       }
 
       state.isSubmitting = true;
@@ -44,13 +45,36 @@ export default {
         });
       } catch (error) {
         state.error = error instanceof Error ? error.message : 'Could not create trip.';
-        return;
+        return false;
       } finally {
         state.isSubmitting = false;
       }
 
-      router.push('/mytrips');
+      state.name = '';
+      state.startDate = '';
+      state.endDate = '';
+      state.fieldErrors = {};
+      return true;
     }
+
+    async function submitTrip() {
+      if (await saveTrip()) {
+        router.push('/mytrips');
+      }
+    }
+
+    const unregisterUnsavedChanges = registerUnsavedChanges({
+      isDirty: () => Boolean(state.name || state.startDate || state.endDate),
+      save: saveTrip,
+      discard: () => {
+        state.name = '';
+        state.startDate = '';
+        state.endDate = '';
+        state.fieldErrors = {};
+        state.error = '';
+      },
+    });
+    Vue.onUnmounted(unregisterUnsavedChanges);
 
     return { state, submitTrip };
   },

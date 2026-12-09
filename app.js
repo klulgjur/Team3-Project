@@ -2,15 +2,21 @@ import LandingPageComponent from './components/landing-page-component.js';
 import LoginPageComponent from './components/login-page-component.js';
 import MyTripsPageComponent from './components/my-trips-page-component.js';
 import TripCreatePageComponent from './components/trip-create-page-component.js';
+import TripEditPageComponent from './components/trip-edit-page-component.js';
 import TripItineraryPageComponent from './components/trip-itinerary-page-component.js';
 import DestinationCreatePageComponent from './components/destination-create-page-component.js';
+import DestinationEditPageComponent from './components/destination-edit-page-component.js';
 import MyAccountPageComponent from './components/my-account-page-component.js';
 import AboutPageComponent from './components/about-page-component.js';
 import NavbarComponent from './components/navbar-component.js';
 import CollectionPageComponent from './components/collection-page-component.js';
 import ItemDetailPageComponent from './components/item-detail-page-component.js';
+import UnsavedChangesDialogComponent from './components/unsaved-changes-dialog-component.js';
+import ConfirmationDialogComponent from './components/confirmation-dialog-component.js';
+import UndoNotificationComponent from './components/undo-notification-component.js';
 import { getItems } from './data.js';
 import { loadSession, session } from './session.js';
+import { confirmUnsavedNavigation } from './unsaved-changes.js';
 
 const routes = [
   {
@@ -40,6 +46,14 @@ const routes = [
   {
     path: '/mytrips/:id/destination/new',
     component: DestinationCreatePageComponent,
+  },
+  {
+    path: '/mytrips/:id/destination/:destinationId/edit',
+    component: DestinationEditPageComponent,
+  },
+  {
+    path: '/mytrips/:id/edit',
+    component: TripEditPageComponent,
   },
   {
     path: '/mytrips/:id',
@@ -77,6 +91,8 @@ router.beforeEach(async (to) => {
   return true;
 });
 
+router.beforeEach(confirmUnsavedNavigation);
+
 const app = Vue.createApp({
   setup() {
     loadSession();
@@ -107,6 +123,9 @@ const app = Vue.createApp({
 });
 
 app.component('navbar-component', NavbarComponent);
+app.component('unsaved-changes-dialog-component', UnsavedChangesDialogComponent);
+app.component('confirmation-dialog-component', ConfirmationDialogComponent);
+app.component('undo-notification-component', UndoNotificationComponent);
 
 app.use(router);
 app.mount('#app');

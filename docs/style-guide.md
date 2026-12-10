@@ -15,7 +15,7 @@ The Style Guide tells every screen — and every AI agent — exactly how the pr
 ## 1. Brand & Voice
 
 - **Brand principles:** Simple, calm design with minimal distractions. User focus should be on trip itinerary cards. Users should be able to immediately view their created trips upon login.
-- **Tone:** Friendly, cool, adventurous. 
+- **Tone:** Friendly, straightforward. 
 - **Button example:** "Create New Trip" rather than "Add New" or a plus sign icon. 
 - **Error example:** "Log in to create a new trip itinerary."
 - **Logo:** No logo, use "Trip Planner" as application name for now. 

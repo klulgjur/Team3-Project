@@ -50,8 +50,8 @@ A simple web app for users to organize and plan trips. Users log in to view thei
 | 6 | Create Trip Screen | /mytrips/new | Allows users to enter a name and the dates for a trip before saving and allowing users to add destinations, activities, and notes to each day of the trip. | R1, R2, R3, R6, R10 | P1 |
 | 7 | Trip Itinerary Screen | /mytrips/:id | Shows users detailed trip information, along with a vertical itinerary, with each day of the trip represented as a horizontal card. Users can add activities and notes to each day using an add button that appears in the bottom of each day card. These activities/notes appear in a list within the card. A small "X" button that appears next to each activity is used to remove the activity. A pencil icon appears next to each destination to edit the destination or remove it. Users can add destinations to the trip using a button that appears at the top right of the itinerary. An undo button appears at the top of the screen after any changes have been made, and allows the user to undo the last performed action. | R3, R4, R5, R8, R15 | P1 |
 | 8 | Add activity/destination screen | /mytrips/:id/destination/new | Form to add a destination or activity to a trip itinerary. | R3, R4, R15 | P1 |
-| 9 | Edit Trip Screen | /mytrips/:id/edit | Allows users to edit general details of an existing trip, similar to create trip screen. | R9, R10 | P2 |
-| 10 | Error Screen | - | Alerts users when there are missing required fields, unsaved changes, or other errors. | R2, R6, R10, R15 | P1 |
+| 9 | Error Screen | - | Alerts users when there are missing required fields, unsaved changes, or other errors. | R2, R6, R10, R15 | P1 |
+| 10 | Edit Trip Screen | /mytrips/:id/edit | Allows users to edit general details of an existing trip, similar to create trip screen. | R9, R10 | P2 |
 
 
 **Why this order:** Application build order is organized in the order that a user would interact with the application from start to finish for creating a simple trip itinerary. This allows us to ensure the main functionality of the app is prioritized prior to any additional features. 

@@ -90,9 +90,13 @@ Complete this section during Weeks 6–7 when build or testing results identify 
 
 ## 4. Build Notes (Week 8)
 
-- **Live URL:** Pending publication.
-- **Simulated:** Pending build verification; the current design specifies simulated login and backend behavior.
-- **Not built:** Pending final build review.
+- **Live URL:**  https://klulgjur.github.io/Team3-Project/#/welcome
+- **Simulated:** 
+| Requirement | How it's simulated |
+| --- | --- |
+| R1, R3-5, R9, R11 | Backend is simulated in the browser. Data is stored locally so users an access later |
+| R12-14 | User login and account creation are simulated using email and no password. This data is stored locally |
+- **Not built:** N/A
 
 ## SVC Self-Check
 
